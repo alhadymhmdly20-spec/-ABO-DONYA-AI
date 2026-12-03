@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>ABO DONYA AI | استوديو الإبداع الذكي</title>
+<style>
+:root{--gold:#e6c36b;--gold2:#f7e5ad;--panel:#151925;--line:#45402f;--muted:#b8bdc9;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f8f5ed;background:radial-gradient(ellipse at 50% -10%,#3a3020 0,#171923 36%,#090b12 76%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{text-align:center;padding:30px 18px 24px;border-bottom:1px solid #62512d}
+.logo{width:62px;height:62px;margin:0 auto 10px;border:1px solid var(--gold);border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#322817,#11151e);box-shadow:0 0 28px #d5ad4930;font-size:32px;color:var(--gold2)}
+h1{font-size:clamp(24px,6vw,32px);letter-spacing:1.5px;color:var(--gold2);margin:0}
+.sub{color:#e0d2ae;margin-top:6px;font-size:15px}.slogan{color:var(--muted);font-size:13px;margin-top:9px}
+main{max-width:780px;margin:auto;padding:20px 16px 28px}
+.cards{display:grid;grid-template-columns:1fr;gap:14px}
+.card{display:flex;align-items:center;gap:16px;width:100%;min-height:104px;padding:16px;text-align:right;color:inherit;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#1b202c,#11151e);cursor:pointer;font:inherit}
+.card:active{transform:scale(.985);border-color:var(--gold)}
+.icon{flex:0 0 58px;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#3a3020,#171a23);border:1px solid #76603a;font-size:28px}
+.card h3{margin:0 0 5px;color:var(--gold2);font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.section{display:none;padding:16px;border:1px solid var(--line);border-radius:18px;background:#141925}
+.section.active{display:block}
+.section h2{color:var(--gold2);font-size:20px;margin:0 0 10px}
+.back{border:1px solid var(--line);background:#28251f;color:var(--gold2);border-radius:10px;padding:9px 14px;margin-bottom:12px;font:inherit}
+label{display:block;margin:12px 0 6px;color:#e6dfd0;font-size:14px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #4a4436;border-radius:11px;background:#0c1019;color:#fff;font:inherit}
+textarea{min-height:95px;resize:vertical}
+.btn{width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,#a77b2b,#f0d17b);color:#17130b;font-weight:800;font-size:15px;font:inherit;font-weight:800}
+.btn:disabled{opacity:.55}
+.btn.alt{background:#28251f;color:var(--gold2);border:1px solid var(--line);margin-top:8px}
+.row{display:flex;gap:8px}.row .btn{margin-top:8px}
+.result{white-space:pre-wrap;background:#0b0f17;border:1px solid #343b49;border-radius:12px;padding:12px;margin-top:12px;min-height:48px;color:#f0e8d7;line-height:1.9}
+.art{margin-top:12px;border:1px solid #343b49;border-radius:12px;overflow:hidden;background:#0b0f17}
+.art img{display:block;width:100%;height:auto}
+.note{color:var(--muted);font-size:12px;line-height:1.8}
+.err{color:#f0a0a0}
+.row2{display:flex;gap:10px}.row2>div{flex:1}.hitem{border:1px solid #343b49;border-radius:12px;padding:10px;margin-top:10px;background:#0b0f17}.hitem img{display:block;width:100%;border-radius:8px;margin:6px 0}.hh{color:var(--gold2);font-size:13px}.hp{white-space:pre-wrap;font-size:13px;line-height:1.8;max-height:140px;overflow:auto;color:#f0e8d7;margin:6px 0}.hitem .btn{padding:8px;font-size:13px;margin-top:4px}
+footer{text-align:center;color:#818796;font-size:12px;padding:18px}
+@media(min-width:620px){.cards{grid-template-columns:repeat(3,1fr)}.card{min-height:180px;flex-direction:column;align-items:flex-start;justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">♛</div>
+  <h1>ABO DONYA AI</h1>
+  <div class="sub">استوديو الإبداع الذكي</div>
+  <div class="slogan">نصنع الإبداع.. ونترك بصمة لا تُنسى.</div>
+</header>
+<main>
+  <button id="installAppBtn" class="btn" type="button" hidden style="margin:0 0 16px">📲 تثبيت التطبيق على الجوال</button>
+  <div class="cards" id="home">
+    <button class="card" onclick="openSec('write')"><span class="icon">✍️</span><span><h3>الكاتب الذكي</h3><p>كتابة المنشورات والرسائل والإعلانات والعبارات.</p></span></button>
+    <button class="card" onclick="openSec('design')"><span class="icon">🎨</span><span><h3>مصمم الصور</h3><p>تصميم الشعارات والبنرات والبوسترات (بصيغة SVG).</p></span></button>
+    <button class="card" onclick="openSec('video')"><span class="icon">🎬</span><span><h3>استوديو الفيديو</h3><p>أفكار الفيديو والمشاهد والسيناريوهات.</p></span></button>
+    <button class="card" onclick="openSec('tools')"><span class="icon">🧰</span><span><h3>الأدوات الإضافية</h3><p>تعديل الصور، إزالة خلفية بسيطة، دمج، شعارات، سيرة ذاتية، تحويل ملفات والمزيد.</p></span></button>
+    <button class="card" onclick="openSec('order')"><span class="icon">📨</span><span><h3>خدمة الطلب</h3><p>أرسل طلبك للتصميم أو الكتابة أو الفيديو وتابع تفاصيله.</p></span></button>
+  <button class="card" onclick="openSec('hist')" style="margin-top:14px;min-height:72px"><span class="icon">📚</span><span><h3>أعمالي</h3><p>كل ما أنشأته محفوظ هنا.</p></span></button>
+  </div>
+
+
+  <section class="section" id="order">
+    <button class="back" onclick="backHome()">← رجوع</button><h2>📨 خدمة الطلب</h2>
+    <p class="note">املأ البيانات وسنجهّز لك رسالة طلب جاهزة للنسخ والإرسال. النموذج لا يرسل الطلب تلقائياً إلى خادم.</p>
+    <form id="orderForm" onsubmit="prepareOrder(event)">
+      <label>اسمك</label><input id="orderName" required placeholder="اكتب اسمك">
+      <label>وسيلة التواصل (اختياري)</label><input id="orderContact" placeholder="رقم واتساب أو وسيلة التواصل">
+      <label>الخدمة المطلوبة</label><select id="orderService" required><option value="">اختر الخدمة</option><option>تصميم صورة أو شعار</option><option>تعديل صورة أو دمج صور</option><option>تصميم بنر أو منشور</option><option>صناعة أو مونتاج فيديو</option><option>كتابة إعلان أو منشور</option><option>سيرة ذاتية</option><option>خدمة أخرى</option></select>
+      <label>تفاصيل الطلب</label><textarea id="orderDetails" required placeholder="اشرح ما الذي تريده، واكتب الأسماء والألوان والمقاسات إن وجدت"></textarea>
+      <label>موعد التسليم المطلوب (اختياري)</label><input id="orderDeadline" placeholder="مثلاً: خلال يومين">
+      <button class="btn" type="submit">تجهيز الطلب</button>
+    </form>
+    <div class="result" id="orderResult" hidden></div>
+    <button class="btn alt" id="orderCopy" type="button" onclick="copyText('orderResult')" hidden>نسخ الطلب</button>
+  </section>
+
+  <section class="section" id="write">
+    <button class="back" onclick="backHome()">← رجوع</button><h2>✍️ الكاتب الذكي</h2>
+    <label>نوع النص</label><select id="wtype"><option>منشور</option><option>عبارة قصيرة</option><option>رسالة</option><option>إعلان</option><option>تهنئة</option><option>وصف تصميم</option></select>
+    <div class="row2"><div><label>النبرة</label><select id="wtone"><option>رسمية</option><option selected>ودّية</option><option>حماسية</option><option>فخمة</option><option>مرحة</option></select></div><div><label>الطول</label><select id="wlen"><option>قصير جداً</option><option selected>متوسط</option><option>طويل</option></select></div></div>
+    <label>الموضوع والتفاصيل</label><textarea id="wtopic" placeholder="اكتب الموضوع والتفاصيل التي تريدها"></textarea>
+    <button class="btn" id="wbtn" onclick="makeText()">اكتب لي</button>
+    <div class="result" id="wresult">اكتب موضوعك ثم اضغط الزر.</div>
+    <div class="row"><button class="btn alt" onclick="copyText('wresult')">نسخ</button><button class="btn alt" onclick="shareText('wresult')">مشاركة</button></div>
+  </section>
+
+  <section class="section" id="design">
+    <button class="back" onclick="backHome()">← رجوع</button><h2>🎨 مصمم الصور</h2>
+    <label>نوع التصميم</label><select id="dtype"><option>شعار احترافي</option><option>بنر وكالة</option><option>صورة دائرية</option><option>تصميم مناسبة</option><option>بوستر إعلان</option></select>
+    <div class="row2"><div><label>الستايل</label><select id="dstyle"><option>ملكي ذهبي</option><option>عصري بسيط</option><option>نيون</option><option>كلاسيكي زخرفي</option></select></div><div><label>الشكل</label><select id="dfmt"><option>مربع</option><option>بنر عريض</option><option>بوستر عمودي</option></select></div></div>
+    <label>صورة من معرض الجوال (اختياري)</label>
+    <input type="file" id="dphoto" accept="image/*" onchange="previewDesignPhoto(this)" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
+    <label for="dphoto" class="btn alt" style="display:block;text-align:center;cursor:pointer;margin-top:6px">🖼️ إضافة صورة من المعرض</label>
+    <div class="art" id="dphotoBox" hidden><img id="dphotoPreview" alt="الصورة المختارة من المعرض" style="max-height:260px;object-fit:contain"><button class="btn alt" type="button" onclick="clearDesignPhoto()">إزالة الصورة</button></div>
+    <p class="note" id="dphotoNote">اختر صورة من جهازك لمعاينتها قبل التصميم.</p>
+    <label>الاسم أو النص داخل التصميم</label><input id="dname" placeholder="اكتب الاسم أو النص هنا">
+    <label>لون التصميم الرئيسي</label><input type="color" id="dcolor" value="#e6c36b"><label>الألوان والزخارف والتفاصيل</label><textarea id="ddesc" placeholder="مثال: أسود وذهبي مع تاج وزخارف"></textarea>
+    <button class="btn" id="dbtn" onclick="makeDesign()">صمّم لي</button>
+    <div class="art" id="dart" hidden></div>
+    <div class="result" id="dresult">سيظهر التصميم هنا.</div>
+    <div class="row"><button class="btn alt" id="dagain" onclick="makeDesign()" hidden>تصميم آخر</button><button class="btn alt" id="dshare" onclick="shareDesign()" hidden>مشاركة</button><button class="btn alt" id="dpng" onclick="savePng()" hidden>حفظ PNG</button><button class="btn alt" id="dsave" onclick="saveDesign()" hidden>حفظ SVG</button></div>
+    <p class="note">التصميم يُرسم كرسوم متجهة (SVG). ليس توليد صور فوتوغرافية.</p>
+  </section>
+
+  <section class="section" id="video">
+    <button class="back" onclick="backHome()">← رجوع</button><h2>🎬 استوديو الفيديو</h2>
+    <label>نوع الفيديو</label><select id="vtype"><option>فيديو تعريفي</option><option>إعلان</option><option>مقطع قصير للسوشيال ميديا</option><option>تهنئة أو مناسبة</option><option>فيديو قصة</option></select>
+    <label>فكرة الفيديو</label><textarea id="vtopic" placeholder="اكتب فكرة الفيديو أو اسم المشروع"></textarea>
+    <button class="btn" id="vbtn" onclick="makeVideo()">أنشئ السيناريو</button>
+    <div class="result" id="vresult">السيناريو سيظهر هنا.</div>
+    <div class="row"><button class="btn alt" onclick="copyText('vresult')">نسخ</button><button class="btn alt" onclick="shareText('vresult')">مشاركة</button></div>
+    <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:4px"><h2 style="font-size:17px;margin:12px 0 0">🎞️ حوّل الفكرة إلى فيديو متحرك</h2>
+    <input type="file" id="efile" accept="image/*" multiple onchange="addFiles(this)" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
+    <input type="file" id="efile2" accept="video/*" multiple onchange="addFiles(this)" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
+    <div class="row"><label for="efile" class="btn alt" style="display:block;text-align:center;cursor:pointer;margin-top:12px">🖼️ إضافة صور</label><label for="efile2" class="btn alt" style="display:block;text-align:center;cursor:pointer;margin-top:12px">🎬 إضافة مقطع</label></div>
+    <div id="elist"></div>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ekeep" checked style="width:auto"> إبقاء صوت المقاطع الأصلي</label>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="elogo" checked style="width:auto"> إضافة الشعار</label>
+    <label>مقاس الفيديو</label><select id="mratio"><option>عمودي 9:16</option><option>مربع 1:1</option><option>أفقي 16:9</option></select>
+    <div class="row2"><div><label>دقة الفيديو</label><select id="mquality"><option value="720">HD 720p</option><option value="1080" selected>Full HD 1080p</option><option value="1440">2K 1440p</option><option value="2160">4K 2160p (قد يكون بطيئاً)</option></select></div><div><label>جودة/حجم الملف</label><select id="mbitrate"><option value="2500000">اقتصادي - حجم أصغر</option><option value="5000000" selected>عالي - متوازن</option><option value="9000000">ممتاز - حجم أكبر</option></select></div></div>
+    <p class="note">كلما زادت الدقة والجودة زاد حجم الفيديو ووقت التصدير. الدقة الفعلية تعتمد على دعم المتصفح والجهاز.</p>
+    <div class="row2"><div><label>الموسيقى</label><select id="mmusic"><option>بدون</option><option selected>هادئة</option><option>ملكية</option><option>حماسية</option></select></div><div><label>حركة النص</label><select id="mfx"><option>صعود</option><option>تكبير</option><option>كتابة</option><option>انزلاق</option></select></div></div>
+    <button class="btn" id="mbtn" onclick="makeMovie()">أنشئ الفيديو</button>
+    <div class="note" id="mstatus"></div>
+    <div class="art" id="mbox" hidden><canvas id="mcv" style="display:block;width:100%;height:auto"></canvas><video id="mvid" controls playsinline hidden style="display:block;width:100%;height:auto"></video></div>
+    <div class="row"><button class="btn alt" id="msave" onclick="saveVid()" hidden>حفظ الفيديو</button><button class="btn alt" id="mshare" onclick="shareVid()" hidden>مشاركة</button></div>
+    <p class="note">يصنع فيديو نصياً متحركاً (عناوين وحركة وانتقالات) بهويتك الذهبية، الموسيقى اختيارية ومولّدة داخل التطبيق. إذا أضفت صوراً أو مقاطع من معرضك تدخل في الفيديو (والفكرة تُستخدم لكتابة التعليقات)، وإلا يُصنع فيديو من مشاهد نصية متحركة. التصدير يأخذ وقتاً بمقدار مدة الفيديو، فلا تغادر الصفحة أثناءه.</p></div>
+  </section>
+<section class="section" id="tools">
+  <button class="back" onclick="backHome()">← رجوع</button><h2>🧰 مركز الأدوات الإضافية</h2>
+  <div class="hitem"><div class="hh">🎨 ألوان التطبيق</div><p class="note">غيّر اللون الرئيسي للتطبيق والأزرار، وسيُحفظ اختيارك على هذا الجهاز.</p><div class="row2"><div><label>اللون الرئيسي</label><input type="color" id="themeColor" value="#e6c36b"></div><div><label>لون الخلفية</label><input type="color" id="themeBg" value="#090b12"></div></div><button class="btn" onclick="applyTheme()">تطبيق الألوان</button><button class="btn alt" onclick="resetTheme()">استعادة الذهبي الأصلي</button></div>
+  <div class="hitem"><div class="hh">🖼️ تعديل الصور وتغيير الحجم والجودة</div><label>اختر صورة</label><input type="file" id="editPhoto" accept="image/*"><div class="row2"><div><label>العرض بالبكسل</label><input id="imgW" type="number" min="1" max="4096" value="1080"></div><div><label>الارتفاع بالبكسل</label><input id="imgH" type="number" min="1" max="4096" value="1080"></div></div><div class="row2"><div><label>سطوع الصورة</label><input id="imgBright" type="range" min="0" max="200" value="100"></div><div><label>التباين</label><input id="imgContrast" type="range" min="0" max="200" value="100"></div></div><div class="row2"><div><label>قص الصورة</label><select id="imgCrop"><option value="none">بدون قص</option><option value="1:1">مربع 1:1</option><option value="4:5">عمودي 4:5</option><option value="16:9">أفقي 16:9</option></select></div><div><label>نص على الصورة</label><input id="imgOverlay" placeholder="اختياري"></div></div><div class="row2"><div><label>تشبع الألوان</label><input id="imgSat" type="range" min="0" max="250" value="100"></div><div><label>صيغة الحفظ</label><select id="imgFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select></div></div><label>جودة JPG</label><input id="imgQuality" type="range" min="10" max="100" value="90"><div class="note" id="imgInfo">اختر صورة لعرض أبعادها الأصلية.</div><canvas id="imgCanvas" class="art" style="width:100%;height:auto" hidden></canvas><button class="btn" onclick="processImage()">تطبيق التعديلات وحفظ الصورة</button></div>
+  <div class="hitem"><div class="hh">🪄 إزالة خلفية بلون واحد</div><p class="note">أداة مجانية تعمل أفضل مع الخلفية الخضراء أو البيضاء أو ذات اللون الموحد. ليست إزالة ذكية لكل أنواع الخلفيات.</p><label>الصورة</label><input type="file" id="bgPhoto" accept="image/*"><div class="row2"><div><label>لون الخلفية المطلوب حذفه</label><input type="color" id="bgColor" value="#ffffff"></div><div><label>قوة الإزالة</label><input type="range" id="bgTolerance" min="5" max="180" value="45"></div></div><canvas id="bgCanvas" class="art" style="width:100%;height:auto" hidden></canvas><button class="btn" onclick="removeFlatBackground()">إزالة اللون وحفظ PNG شفاف</button></div>
+  <div class="hitem"><div class="hh">🧩 دمج صورتين أو أكثر</div><label>اختر الصور (حتى 6 صور)</label><input type="file" id="collageFiles" accept="image/*" multiple><label>شكل الدمج</label><select id="collageLayout"><option value="grid">شبكة متساوية</option><option value="horizontal">جنباً إلى جنب</option><option value="vertical">فوق بعض</option></select><label>حجم الناتج</label><select id="collageSize"><option value="1080">1080 بكسل</option><option value="1600">1600 بكسل</option><option value="2048">2048 بكسل</option></select><canvas id="collageCanvas" class="art" style="width:100%;height:auto" hidden></canvas><button class="btn" onclick="makeCollage()">دمج الصور وحفظها</button></div>
+  <div class="hitem"><div class="hh">✨ تصميم شعار سريع</div><label>اسم المشروع أو الشعار</label><input id="logoText" placeholder="اكتب اسم مشروعك"><label>عبارة إضافية</label><input id="logoSub" placeholder="اختياري"><div class="row2"><div><label>لون الشعار</label><input id="logoColor" type="color" value="#e6c36b"></div><div><label>خلفية الشعار</label><input id="logoBack" type="color" value="#10131d"></div></div><div id="logoPreview" class="art" hidden></div><button class="btn" onclick="makeQuickLogo()">إنشاء الشعار وحفظ SVG</button></div>
+  <div class="hitem"><div class="hh">📱 تصميم منشور للسوشيال ميديا</div><label>النص الرئيسي</label><input id="socialTitle" placeholder="اكتب عنوان المنشور"><label>النص الثانوي</label><textarea id="socialSub" placeholder="تفاصيل أو إعلان مختصر"></textarea><div class="row2"><div><label>المقاس</label><select id="socialSize"><option value="1080,1080">مربع 1:1</option><option value="1080,1350">منشور 4:5</option><option value="1080,1920">ستوري 9:16</option></select></div><div><label>لون التصميم</label><input type="color" id="socialColor" value="#e6c36b"></div></div><canvas id="socialCanvas" class="art" style="width:100%;height:auto" hidden></canvas><button class="btn" onclick="makeSocialPost()">إنشاء المنشور وحفظ PNG</button></div>
+  <div class="hitem"><div class="hh">🔤 زخرفة الأسماء</div><label>الاسم</label><input id="decorName" placeholder="اكتب الاسم هنا"><label>شكل الزخرفة</label><select id="decorStyle"><option value="royal">ملكي ♛</option><option value="stars">نجوم ✦</option><option value="brackets">إطارات ❖</option><option value="simple">ناعم</option></select><div class="result" id="decorResult">ستظهر زخرفة الاسم هنا.</div><button class="btn" onclick="decorateName()">زخرفة الاسم</button><button class="btn alt" onclick="copyText('decorResult')">نسخ الزخرفة</button></div>
+  <div class="hitem"><div class="hh">📄 إنشاء سيرة ذاتية</div><label>الاسم الكامل</label><input id="cvName" placeholder="الاسم الكامل"><label>المسمى أو التخصص</label><input id="cvJob" placeholder="مثلاً: مصمم جرافيك"><label>رقم التواصل والبريد</label><input id="cvContact" placeholder="رقم الهاتف - البريد الإلكتروني"><label>نبذة عنك</label><textarea id="cvAbout"></textarea><label>المهارات</label><textarea id="cvSkills" placeholder="اكتب كل مهارة في سطر"></textarea><label>الخبرات والتعليم</label><textarea id="cvExp" placeholder="الخبرات العملية والمؤهلات"></textarea><button class="btn" onclick="makeCV()">تجهيز السيرة الذاتية للطباعة PDF</button><div class="note">بعد فتح نافذة الطباعة اختر «حفظ بتنسيق PDF» من جهازك.</div></div>
+  <div class="hitem"><div class="hh">📑 تحويل الصور وملفات PDF</div><label>صور إلى PDF</label><input id="pdfImages" type="file" accept="image/*" multiple><button class="btn" onclick="imagesToPDF()">فتح الصور للطباعة كـ PDF</button><label>PDF إلى صور PNG</label><input id="pdfFile" type="file" accept="application/pdf"><button class="btn alt" onclick="pdfToImages()">تحويل صفحات PDF إلى صور</button><div class="note" id="pdfStatus">تحويل PDF إلى صور يحتاج تحميل مكتبة قراءة PDF من الإنترنت أول مرة، ثم يعرض الصفحات لتتمكن من حفظها كصور.</div><div id="pdfPages"></div></div>
+</section>
+<section class="section" id="hist"><button class="back" onclick="backHome()">← رجوع</button><h2>📚 أعمالي</h2><div id="hlist"></div><button class="btn alt" onclick="clearHist()">مسح الكل</button><p class="note">الأعمال محفوظة على جهازك فقط في هذا المتصفح (آخر 30 عمل).</p></section>
+</main>
+<footer>ABO DONYA AI</footer>
+<script>
+const $=id=>document.getElementById(id);
+let sample=null,downloads=null,lastSvg='',lastBrief='';
+sample=async(prompt)=>{
+  let r;try{r=await fetch('/.netlify/functions/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})})}catch(e){throw{code:'no_backend',message:'offline'}}
+  if(r.status===404||r.status===405)throw{code:'no_backend',message:'no function'};
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw{code:r.status===429?'rate_limited':'upstream_error',message:j.error||''};
+  return {text:j.text||''}};
+sample.json=async(prompt)=>{const t=(await sample(prompt)).text.replace(/```json|```/g,'');const a=t.search(/[\[{]/);if(a<0)throw{code:'invalid_json',message:'no json'};
+  const end=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));try{return JSON.parse(t.slice(a,end+1))}catch(e){throw{code:'invalid_json',message:'parse'}}};
+const HK='abo_history_v1';
+function hLoad(){try{return JSON.parse(localStorage.getItem(HK)||'[]')}catch(e){return[]}}
+function hSave(it){let a=hLoad();a.unshift(Object.assign({id:Date.now(),t:new Date().toLocaleDateString('ar')},it));a=a.slice(0,30);
+  while(a.length){try{localStorage.setItem(HK,JSON.stringify(a));return}catch(e){a.pop()}}}
+function svgUri(s){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
+function copyStr(t){try{navigator.clipboard.writeText(t).then(()=>alert('تم النسخ ✓'),()=>alert('حدد النص وانسخه يدوياً'))}catch(e){alert('حدد النص وانسخه يدوياً')}}
+function copyText(id){copyStr($(id).textContent)}
+async function saveSvg(svg){try{if(downloads){await downloads.save({filename:'abo-donya-design.svg',data:svg})}else{const a=document.createElement('a');a.href=svgUri(svg);a.download='abo-donya-design.svg';document.body.appendChild(a);a.click();a.remove()}}catch(e){alert('لم يتم الحفظ')}}
+function saveDesign(){saveSvg(lastSvg)}
+function savePng(){
+  const m=lastSvg.match(/viewBox="[\d.\s-]*?([\d.]+)\s+([\d.]+)"/);
+  const w=m?+m[1]:800,h=m?+m[2]:800,k=Math.min(4,Math.max(1,+($('imgW')?.value||w)/w));
+  const im=new Image();
+  im.onload=()=>{try{
+    const c=document.createElement('canvas');c.width=w*k;c.height=h*k;
+    const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);
+    c.toBlob(async b=>{
+      if(!b){alert('تعذر إنشاء الصورة');return}
+      try{if(downloads){await downloads.save({filename:'abo-donya-design.png',data:b})}
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='abo-donya-design.png';document.body.appendChild(a);a.click();a.remove()}}
+      catch(e){if(!e||e.code!=='declined')alert('لم يتم الحفظ')}
+    },'image/png');
+  }catch(e){alert('تعذر إنشاء الصورة، جرّب حفظ SVG')}};
+  im.onerror=()=>alert('تعذر إنشاء الصورة، جرّب حفظ SVG');
+  im.src=svgUri(lastSvg)}
+async function shareIt(text,svg){
+  try{
+    if(svg){const f=new File([svg],'abo-donya-design.svg',{type:'image/svg+xml'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text});return}}
+    else if(navigator.share){await navigator.share({text});return}
+  }catch(e){if(e&&e.name==='AbortError')return}
+  if(svg)saveSvg(svg);else copyStr(text)}
+function shareText(id){shareIt($(id).textContent)}
+function shareDesign(){shareIt(lastBrief,lastSvg)}
+
+function prepareOrder(e){
+  e.preventDefault();
+  const val=id=>$(id).value.trim();
+  const msg=`طلب جديد من ABO DONYA AI\nالاسم: ${val('orderName')}\nالتواصل: ${val('orderContact')||'غير مذكور'}\nالخدمة: ${val('orderService')}\nالتفاصيل: ${val('orderDetails')}\nموعد التسليم: ${val('orderDeadline')||'غير محدد'}`;
+  $('orderResult').textContent=msg;$('orderResult').hidden=false;$('orderCopy').hidden=false;
+}
+
+function openSec(id){$('home').style.display='none';document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');if(id==='hist')renderHist();scrollTo(0,0)}
+function backHome(){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));$('home').style.display='grid';scrollTo(0,0)}
+async function ask(btn,out,prompt,fallback,onDone,kind){
+  if(!sample){out.textContent=fallback;return}
+  btn.disabled=true;out.classList.remove('err');out.textContent='جاري العمل…';
+  try{const r=await sample(prompt,{cache:false,onText:({text})=>{if(!onDone)out.textContent=text}});
+    if(onDone)onDone(r.text);else{out.textContent=r.text;if(kind)hSave({kind,text:r.text})}}
+  catch(e){out.classList.add('err');out.textContent=errMsg(e)}
+  btn.disabled=false}
+function makeText(){
+  const t=$('wtype').value,v=$('wtopic').value.trim(),tone=$('wtone').value,len=$('wlen').value;
+  if(!v){$('wresult').textContent='اكتب الموضوع أولاً.';return}
+  ask($('wbtn'),$('wresult'),`اكتب بالعربية نصاً احترافياً جذاباً من نوع: ${t}.\nالنبرة: ${tone}.\nالطول: ${len}.\nالموضوع والتفاصيل: ${v}\nأعطني النص النهائي فقط بدون مقدمات أو شرح.`,`اكتب نصاً عربياً من نوع: ${t}\nالنبرة: ${tone}\nالطول: ${len}\nالموضوع: ${v}`,null,'نص • '+t)}
+function makeVideo(){
+  const t=$('vtype').value,v=$('vtopic').value.trim();
+  if(!v){$('vresult').textContent='اكتب فكرة الفيديو أولاً.';return}
+  ask($('vbtn'),$('vresult'),`اكتب بالعربية سيناريو مختصراً لفيديو من نوع: ${t}.\nالفكرة: ${v}\nقسّمه إلى مشاهد مرقمة، لكل مشهد: الوصف المرئي، النص المنطوق أو المكتوب، والمدة التقريبية. اختم بعبارة ختامية. بدون مقدمات.`,`نوع الفيديو: ${t}\nالفكرة: ${v}`,null,'سيناريو • '+t)}
+const STYLES={'ملكي ذهبي':'royal black (#090b12) background with rich gold (#e6c36b, #f7e5ad) gradients, subtle red accents, crown or ornamental motifs','عصري بسيط':'modern minimal: lots of space, one bold accent color, clean geometric shapes, strong typography','نيون':'dark navy background with glowing neon cyan/magenta strokes and soft glow filters','كلاسيكي زخرفي':'classic Arabic ornamental style: cream/deep green/gold, arabesque borders and geometric patterns'};
+const DIMS={'مربع':[800,800],'بنر عريض':[1200,500],'بوستر عمودي':[800,1200]};
+let designPhotoUrl='';
+function previewDesignPhoto(inp){
+  const file=inp.files&&inp.files[0];if(!file)return;
+  if(!file.type.startsWith('image/')){$('dphotoNote').textContent='اختر ملف صورة فقط.';inp.value='';return}
+  if(file.size>20*1024*1024){$('dphotoNote').textContent='حجم الصورة كبير؛ اختر صورة أقل من 20 ميجابايت.';inp.value='';return}
+  const reader=new FileReader();
+  reader.onload=()=>{designPhotoUrl=String(reader.result||'');$('dphotoPreview').src=designPhotoUrl;$('dphotoBox').hidden=false;$('dphotoNote').textContent='تم اختيار الصورة بنجاح. يمكنك إزالتها واختيار صورة أخرى.'};
+  reader.onerror=()=>{$('dphotoNote').textContent='تعذر فتح الصورة، حاول اختيارها مرة ثانية.'};
+  reader.readAsDataURL(file);
+}
+function clearDesignPhoto(){designPhotoUrl='';$('dphoto').value='';$('dphotoPreview').removeAttribute('src');$('dphotoBox').hidden=true;$('dphotoNote').textContent='اختر صورة من جهازك لمعاينتها قبل التصميم.'}
+function makeDesign(){
+  const t=$('dtype').value,n=$('dname').value.trim(),d=$('ddesc').value.trim(),st=$('dstyle').value,fm=$('dfmt').value,color=$('dcolor').value,[w,h]=DIMS[fm];
+  const brief=`${t} • ${st} • ${fm} • اللون ${color}\nالنص: ${n||'اقترح نصاً مناسباً'}\nالتفاصيل: ${d||'اقترح تفاصيل مناسبة'}`;
+  $('dart').hidden=true;$('dsave').hidden=true;$('dpng').hidden=true;$('dshare').hidden=true;$('dagain').hidden=true;
+  ask($('dbtn'),$('dresult'),`You are a professional graphic designer. Create ONE polished, complete SVG for this brief (Arabic text, RTL):\nType: ${t}\nText to show: ${n||'(suggest a short fitting Arabic title)'}\nDetails: ${d||'(your choice)'}\nStyle: ${STYLES[st]}\nMain accent color: ${color}. Use this color prominently.\nRules: output ONLY raw SVG from <svg to </svg>; viewBox="0 0 ${w} ${h}" with xmlns; layered background (gradient + subtle pattern or glow), an ornamental frame or focal graphic, clear visual hierarchy with the main text largest. Text: font-family="Tahoma, Arial, sans-serif", text-anchor="middle", centered, sized so it fits within 80% of the width without overflow, strong contrast. No scripts, no external images/fonts/links.`,
+  'وصف التصميم:\n'+brief,
+  txt=>{
+    const m=txt.match(/<svg[\s\S]*<\/svg>/i);
+    if(!m){$('dresult').textContent='ما قدرت أرسم التصميم، جرّب وصفاً أبسط.';return}
+    const svg=m[0].replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+="[^"]*"/gi,'').replace(/(xlink:)?href="(?!#)[^"]*"/gi,'');
+    lastSvg=svg;lastBrief=brief;
+    const img=new Image();img.alt='التصميم';img.src=svgUri(svg);
+    $('dart').replaceChildren(img);$('dart').hidden=false;$('dresult').textContent=brief;
+    $('dsave').hidden=false;$('dpng').hidden=false;$('dshare').hidden=false;$('dagain').hidden=false;
+    hSave({kind:'تصميم • '+t,text:brief,svg});
+  })}
+const PAL={gold:['#3a2d14','#090b12','#e6c36b'],red:['#4a1519','#0b0b0c','#ff8a80'],blue:['#12304f','#090b12','#8fc7ff'],green:['#10382a','#090b12','#8fe3b5'],purple:['#33204f','#090b12','#d2b4ff']};
+const RAT={'عمودي 9:16':[720,1280],'مربع 1:1':[720,720],'أفقي 16:9':[1280,720]};
+function getVideoDims(){const q=+$('mquality').value||1080,r=$('mratio').value;if(r==='عمودي 9:16')return [Math.round(q*9/16),q];if(r==='مربع 1:1')return [q,q];return [q,Math.round(q*9/16)];}
+function getVideoBitrate(){return +$('mbitrate').value||5000000;}
+let lastVid=null,lastExt='webm';
+function wrapLines(x,text,maxW){const ws=String(text).split(' '),ls=[];let cur='';for(const w of ws){const t=cur?cur+' '+w:w;if(x.measureText(t).width>maxW&&cur){ls.push(cur);cur=w}else cur=t}if(cur)ls.push(cur);return ls}
+const ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3);
+function drawScene(x,W,H,sc,p,el,i,n){
+  const pal=PAL[sc.mood]||PAL.gold;
+  const g=x.createLinearGradient(0,0,W*0.3,H);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+  const gx=W*(0.3+0.4*Math.sin(el*0.0006+i)),gy=H*(0.35+0.2*Math.cos(el*0.0005+i));
+  const rg=x.createRadialGradient(gx,gy,0,gx,gy,W*0.7);rg.addColorStop(0,pal[2]+'33');rg.addColorStop(1,pal[2]+'00');x.fillStyle=rg;x.fillRect(0,0,W,H);
+  x.strokeStyle=pal[2]+'88';x.lineWidth=3;x.strokeRect(24,24,W-48,H-48);x.strokeStyle=pal[2]+'44';x.lineWidth=1;x.strokeRect(38,38,W-76,H-76);
+  x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
+  const fs=Math.round(Math.min(W,H)*0.095);x.font='800 '+fs+'px Tahoma,Arial,sans-serif';
+  const lines=wrapLines(x,sc.title,W*0.78),lh=fs*1.35,a=ease(p*4);
+  const y0=H/2-(lines.length-1)*lh/2-fs*0.4;
+  let dx=0,dy=(1-a)*40,sk=1,left=1e9;
+  if(FX==='تكبير'){dy=0;sk=0.7+0.3*a}else if(FX==='انزلاق'){dy=0;dx=(1-a)*W*0.5}else if(FX==='كتابة'){dy=0;left=Math.ceil(lines.reduce((s,l)=>s+l.split(' ').length,0)*Math.min(1,p*3.5))}
+  x.globalAlpha=FX==='كتابة'?1:a;x.fillStyle='#f7e5ad';
+  x.save();x.translate(W/2+dx,H/2+dy);x.scale(sk,sk);x.translate(-W/2,-H/2);
+  lines.forEach((l,k)=>{const ws=l.split(' '),take=Math.max(0,Math.min(ws.length,left));left-=ws.length;if(take>0)x.fillText(ws.slice(0,take).join(' '),W/2,y0+k*lh)});
+  x.restore();
+  if(sc.sub){const f2=Math.round(fs*0.45);x.font='500 '+f2+'px Tahoma,Arial,sans-serif';const l2=wrapLines(x,sc.sub,W*0.76),a2=ease((p-0.25)*4);x.globalAlpha=a2;x.fillStyle='#ece4d0';const ys=y0+(lines.length-1)*lh+fs*1.1+(1-a2)*24;l2.forEach((l,k)=>x.fillText(l,W/2,ys+k*f2*1.5))}
+  x.globalAlpha=1;
+  const fade=Math.max(1-p*8,0,(p-0.92)*12);if(fade>0){x.fillStyle='rgba(0,0,0,'+Math.min(fade,1)*0.9+')';x.fillRect(0,0,W,H)}
+  x.font='600 '+Math.round(fs*0.33)+'px Tahoma,Arial,sans-serif';x.fillStyle=pal[2];x.fillText('♛ ABO DONYA AI',W/2,H-70);
+  x.fillRect(24,H-30,(W-48)*((i+p)/n),6)}
+async function makeTextMovie(){
+  const st=$('mstatus'),btn=$('mbtn'),v=$('vtopic').value.trim(),script=$('vresult').textContent;
+  if(!sample){st.textContent='هذي الميزة تحتاج تشغيل الذكاء الاصطناعي داخل claude.ai.';return}
+  if(!window.MediaRecorder){st.textContent='متصفحك لا يدعم تسجيل الفيديو.';return}
+  if(!v){st.textContent='اكتب فكرة الفيديو أولاً.';return}
+  btn.disabled=true;$('msave').hidden=true;$('mshare').hidden=true;st.classList.remove('err');st.textContent='جاري تجهيز المشاهد…';
+  let ctx=null,dest=null;const mu=$('mmusic').value;FX=$('mfx').value;
+  if(mu!=='بدون'){try{ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();dest=ctx.createMediaStreamDestination()}catch(e){ctx=null}}
+  try{
+    const base=(script.length>60&&script.indexOf('السيناريو سيظهر')<0)?'\nالسيناريو الحالي للاستفادة منه:\n'+script.slice(0,1500):'';
+    let sc=await sample.json(`حوّل فكرة الفيديو إلى 4-6 مشاهد نصية متحركة بالعربية.\nنوع الفيديو: ${$('vtype').value}\nالفكرة: ${v}${base}\nأعد JSON فقط: مصفوفة عناصر بالشكل {"title":"عنوان قصير حتى 8 كلمات","sub":"سطر داعم حتى 14 كلمة أو فارغ","mood":"gold|red|blue|green|purple","secs":3 أو 4}. المشهد الأول افتتاحية والأخير عبارة ختامية.`,{cache:false});
+    if(!Array.isArray(sc))sc=sc&&sc.scenes;
+    if(!Array.isArray(sc)||!sc.length)throw new Error('bad');
+    sc=sc.slice(0,6).map(c=>({title:String(c.title||'').slice(0,80),sub:String(c.sub||'').slice(0,120),mood:c.mood,secs:Math.min(5,Math.max(2,+c.secs||3))}));
+    const [W,H]=getVideoDims(),cv=$('mcv');cv.width=W;cv.height=H;$('mbox').hidden=false;cv.hidden=false;$('mvid').hidden=true;
+    const x=cv.getContext('2d'),stream=cv.captureStream(30);
+    if(ctx){stream.addTrack(dest.stream.getAudioTracks()[0])}
+    const mt=(ctx?['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/mp4','video/webm']:['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm']).find(t=>MediaRecorder.isTypeSupported(t))||'';
+    const rec=new MediaRecorder(stream,mt?{mimeType:mt,videoBitsPerSecond:getVideoBitrate()}:{});
+    const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    const done=new Promise(r=>{rec.onstop=r});
+    const total=sc.reduce((s,c)=>s+c.secs,0)*1000;
+    rec.start();if(ctx)music(ctx,dest,mu,total/1000);const t0=performance.now();
+    await new Promise(res=>{(function f(now){const el=now-t0;if(el>=total){res();return}let acc=0,i=0;for(;i<sc.length;i++){if(el<acc+sc[i].secs*1000)break;acc+=sc[i].secs*1000}i=Math.min(i,sc.length-1);drawScene(x,W,H,sc[i],(el-acc)/(sc[i].secs*1000),el,i,sc.length);st.textContent='جاري التصدير… '+Math.round(el/total*100)+'% (لا تغادر الصفحة)';requestAnimationFrame(f)})(t0)});
+    rec.stop();await done;if(ctx){try{ctx.close()}catch(_){}ctx=null}
+    lastExt=(mt.indexOf('mp4')>=0)?'mp4':'webm';
+    lastVid=new Blob(chunks,{type:(mt||'video/webm').split(';')[0]});
+    const vd=$('mvid');vd.onerror=()=>{const fr=new FileReader();fr.onload=()=>{vd.onerror=null;vd.src=fr.result};fr.readAsDataURL(lastVid)};
+    vd.src=URL.createObjectURL(lastVid);cv.hidden=true;vd.hidden=false;
+    $('msave').hidden=false;$('mshare').hidden=false;st.textContent='تم ✓ شاهده ثم احفظه.';
+    hSave({kind:'فيديو متحرك',text:sc.map((c,k)=>(k+1)+'. '+c.title+(c.sub?' — '+c.sub:'')).join('\n')});
+  }catch(e){try{if(ctx)ctx.close()}catch(_){}st.classList.add('err');st.textContent=errMsg(e)}
+  btn.disabled=false}
+async function saveVid(){if(!lastVid)return;const fn='abo-donya-video.'+lastExt;try{if(downloads){await downloads.save({filename:fn,data:lastVid})}else{const a=document.createElement('a');a.href=URL.createObjectURL(lastVid);a.download=fn;document.body.appendChild(a);a.click();a.remove()}}catch(e){if(!e||e.code!=='declined')alert('لم يتم الحفظ')}}
+async function shareVid(){if(!lastVid)return;try{const f=new File([lastVid],'abo-donya-video.'+lastExt,{type:lastVid.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}saveVid()}
+const EI=[];let eBusy=false;
+function E(t,c,tx){const e=document.createElement(t);if(c)e.className=c;if(tx!=null)e.textContent=tx;return e}
+function seek(v,t){return new Promise(r=>{if(Math.abs(v.currentTime-t)<0.05)return r();const h=()=>{v.removeEventListener('seeked',h);r()};v.addEventListener('seeked',h);v.currentTime=t;setTimeout(r,1500)})}
+function loadMedia(file){return new Promise((res,rej)=>{
+  const isV=file.type.indexOf('video')===0,el=document.createElement(isV?'video':'img');let tried=false;
+  const ok=()=>{const d=isFinite(el.duration)?el.duration:0;res({type:isV?'vid':'img',el,name:file.name,cap:'',secs:3,dur:d,start:0,end:isV?Math.min(d||8,8):0})};
+  if(isV){el.preload='metadata';el.playsInline=true;el.onloadedmetadata=ok}else el.onload=ok;
+  el.onerror=()=>{if(tried)return rej(new Error('load'));tried=true;const fr=new FileReader();fr.onload=()=>{el.src=fr.result};fr.onerror=()=>rej(new Error('read'));fr.readAsDataURL(file)};
+  el.src=URL.createObjectURL(file)})}
+async function addFiles(inp){
+  const st=$('mstatus'),fs=Array.from(inp.files||[]);inp.value='';
+  if(!fs.length)return;st.classList.remove('err');st.textContent='تم اختيار '+fs.length+' ملف…';
+  for(const f of fs){
+    if(EI.length>=12){st.textContent='الحد الأقصى 12 عنصراً.';break}
+    if(f.size>150*1024*1024){st.textContent='الملف '+f.name+' كبير جداً (أكثر من 150MB).';continue}
+    st.textContent='جاري تحميل '+f.name+'…';
+    try{EI.push(await loadMedia(f));st.textContent=''}catch(e){st.textContent='تعذر فتح الملف: '+f.name}}
+  renderEdit()}
+function renderEdit(){
+  const box=$('elist');box.replaceChildren();
+  EI.forEach((it,i)=>{
+    const d=E('div','hitem');d.appendChild(E('div','hh',(i+1)+' • '+(it.type==='img'?'صورة':'مقطع فيديو')+' • '+it.name.slice(0,28)));
+    const m=it.el;m.style.cssText='display:block;width:100%;max-height:220px;border-radius:8px;margin:6px 0;'+(it.type==='img'?'object-fit:cover':'background:#000');if(it.type==='vid'){m.controls=true;m.muted=false}
+    d.appendChild(m);
+    const cap=E('input');cap.placeholder='تعليق على الشاشة (اختياري)';cap.value=it.cap;cap.oninput=()=>{it.cap=cap.value};d.appendChild(cap);
+    if(it.type==='img'){d.appendChild(E('label',null,'المدة (ثواني)'));const n=E('input');n.type='number';n.min=1;n.max=8;n.step=0.5;n.value=it.secs;n.oninput=()=>{it.secs=Math.min(8,Math.max(1,+n.value||3))};d.appendChild(n)}
+    else{
+      const r=E('div','row2'),a=E('div'),b=E('div');
+      a.appendChild(E('label',null,'بداية القص (ث)'));const s=E('input');s.type='number';s.min=0;s.step=0.1;s.value=it.start.toFixed(1);a.appendChild(s);
+      b.appendChild(E('label',null,'نهاية القص (ث)'));const e2=E('input');e2.type='number';e2.min=0;e2.step=0.1;e2.value=it.end.toFixed(1);b.appendChild(e2);
+      const fix=()=>{const mx=it.dur||9999;it.start=Math.min(Math.max(0,+s.value||0),mx);it.end=Math.min(Math.max(+e2.value||0,it.start+0.5),mx)};
+      s.oninput=fix;e2.oninput=fix;r.append(a,b);d.appendChild(r);
+      const r2=E('div','row');
+      r2.appendChild(mk('البداية هنا',()=>{s.value=m.currentTime.toFixed(1);fix();e2.value=it.end.toFixed(1)}));
+      r2.appendChild(mk('النهاية هنا',()=>{e2.value=m.currentTime.toFixed(1);fix()}));
+      d.appendChild(r2);
+      d.appendChild(E('div','note','طول المقطع الأصلي: '+(it.dur?it.dur.toFixed(1)+' ث':'غير معروف')+' • حرّك المقطع للموضع المطلوب ثم اضغط الزر.'))}
+    const r3=E('div','row');
+    r3.appendChild(mk('↑',()=>{if(i>0){[EI[i-1],EI[i]]=[EI[i],EI[i-1]];renderEdit()}}));
+    r3.appendChild(mk('↓',()=>{if(i<EI.length-1){[EI[i+1],EI[i]]=[EI[i],EI[i+1]];renderEdit()}}));
+    r3.appendChild(mk('حذف',()=>{EI.splice(i,1);renderEdit()}));
+    d.appendChild(r3);box.appendChild(d)})}
+function drawClip(x,W,H,it,v,p,el,d,logo){
+  x.fillStyle='#000';x.fillRect(0,0,W,H);
+  const vid=it.type==='vid',src=vid?v:it.el,sw=vid?v.videoWidth:it.el.naturalWidth,sh=vid?v.videoHeight:it.el.naturalHeight;
+  if(sw&&sh){const z=vid?1:1+0.12*p,s=Math.max(W/sw,H/sh)*z,dw=sw*s,dh=sh*s;x.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh)}
+  x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
+  if(it.cap){const fs=Math.round(Math.min(W,H)*0.055);x.font='700 '+fs+'px Tahoma,Arial,sans-serif';const ls=wrapLines(x,it.cap,W*0.8),lh=fs*1.4,bh=ls.length*lh+28,by=H-110-bh,a=ease(el*2.5);
+    x.globalAlpha=a;x.fillStyle='rgba(0,0,0,0.55)';x.fillRect(W*0.06,by,W*0.88,bh);x.fillStyle='#f7e5ad';ls.forEach((l,k)=>x.fillText(l,W/2,by+14+lh/2+k*lh));x.globalAlpha=1}
+  if(logo){x.font='600 '+Math.round(Math.min(W,H)*0.03)+'px Tahoma,Arial,sans-serif';x.fillStyle='rgba(247,229,173,0.85)';x.fillText('♛ ABO DONYA AI',W/2,Math.round(H*0.04)+20)}
+  const f=Math.max(0,1-el/0.4,1-(d-el)/0.3);if(f>0){x.fillStyle='rgba(0,0,0,'+Math.min(1,f)+')';x.fillRect(0,0,W,H)}}
+async function exportEdit(){
+  if(eBusy)return;const st=$('mstatus'),btn=$('mbtn');
+  if(!EI.length){st.textContent='أضف صورة أو مقطعاً أولاً.';return}
+  if(!window.MediaRecorder){st.textContent='متصفحك لا يدعم تسجيل الفيديو.';return}
+  const durs=EI.map(it=>it.type==='img'?it.secs:Math.max(0.5,it.end-it.start)),total=durs.reduce((a,b)=>a+b,0);
+  if(total>90){st.textContent='المدة الكلية '+Math.round(total)+' ثانية، الحد الأقصى 90. قصّر المقاطع.';return}
+  eBusy=true;btn.disabled=true;$('msave').hidden=true;$('mshare').hidden=true;st.classList.remove('err');st.textContent='جاري التجهيز…';
+  const mu=$('mmusic').value,keep=$('ekeep').checked,logo=$('elogo').checked,hasVid=EI.some(i=>i.type==='vid');
+  let ctx=null,dest=null;const vids=[];
+  try{
+    if(mu!=='بدون'||(keep&&hasVid)){ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();dest=ctx.createMediaStreamDestination()}
+    window.MV=(keep&&hasVid)?0.2:0.5;
+    for(const it of EI){if(it.type!=='vid'){vids.push(null);continue}
+      const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.src=it.el.currentSrc||it.el.src;
+      await new Promise(r=>{v.onloadedmetadata=r;v.onerror=r});
+      if(ctx&&keep){try{ctx.createMediaElementSource(v).connect(dest)}catch(e){}}
+      vids.push(v)}
+    const [W,H]=getVideoDims(),cv=$('mcv');cv.width=W;cv.height=H;$('mbox').hidden=false;cv.hidden=false;$('mvid').hidden=true;
+    const x=cv.getContext('2d'),stream=cv.captureStream(30);
+    if(ctx)stream.addTrack(dest.stream.getAudioTracks()[0]);
+    const mt=(ctx?['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/mp4','video/webm']:['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm']).find(t=>MediaRecorder.isTypeSupported(t))||'';
+    const rec=new MediaRecorder(stream,mt?{mimeType:mt,videoBitsPerSecond:getVideoBitrate()}:{});
+    const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    const done=new Promise(r=>{rec.onstop=r});
+    rec.start();if(ctx&&mu!=='بدون')music(ctx,dest,mu,total);
+    let acc=0;
+    for(let i=0;i<EI.length;i++){
+      const it=EI[i],d=durs[i],v=vids[i];
+      if(v){await seek(v,it.start);v.muted=!keep;try{await v.play()}catch(e){v.muted=true;try{await v.play()}catch(e2){}}}
+      const t0=performance.now();
+      await new Promise(res=>{(function f(now){const el=(now-t0)/1000;if(el>=d){res();return}drawClip(x,W,H,it,v,el/d,el,d,logo);st.textContent='جاري التصدير… '+Math.round((acc+el)/total*100)+'% (لا تغادر الصفحة)';requestAnimationFrame(f)})(t0)});
+      if(v)v.pause();acc+=d}
+    rec.stop();await done;
+    lastExt=(mt.indexOf('mp4')>=0)?'mp4':'webm';
+    lastVid=new Blob(chunks,{type:(mt||'video/webm').split(';')[0]});
+    const vd=$('mvid');vd.onerror=()=>{const fr=new FileReader();fr.onload=()=>{vd.onerror=null;vd.src=fr.result};fr.readAsDataURL(lastVid)};
+    vd.src=URL.createObjectURL(lastVid);cv.hidden=true;vd.hidden=false;
+    $('msave').hidden=false;$('mshare').hidden=false;st.textContent='تم ✓ شاهده ثم احفظه.';
+  }catch(e){st.classList.add('err');st.textContent=errMsg(e)}
+  try{if(ctx)ctx.close()}catch(_){}
+  window.MV=0.5;eBusy=false;btn.disabled=false}
+async function makeMovie(){
+  if(!EI.length)return makeTextMovie();
+  if(eBusy)return;
+  const st=$('mstatus'),v=$('vtopic').value.trim();
+  if(v&&sample&&EI.some(it=>!it.cap)){
+    $('mbtn').disabled=true;st.classList.remove('err');st.textContent='جاري كتابة التعليقات…';
+    try{
+      let sc=await sample.json(`اكتب تعليقات عربية قصيرة لفيديو من ${EI.length} مشاهد (صور أو مقاطع) بالترتيب. نوع الفيديو: ${$('vtype').value}. الفكرة: ${v}. أعد JSON فقط: مصفوفة من ${EI.length} نصوص، كل نص حتى 10 كلمات، الأول افتتاحية والأخير ختامي.`,{cache:false});
+      if(!Array.isArray(sc))sc=sc&&(sc.captions||sc.scenes);
+      if(Array.isArray(sc))EI.forEach((it,i)=>{if(!it.cap&&sc[i])it.cap=String(typeof sc[i]==='string'?sc[i]:(sc[i].title||'')).slice(0,100)});
+      renderEdit();
+    }catch(e){st.classList.add('err');st.textContent=errMsg(e);$('mbtn').disabled=false;return}
+    $('mbtn').disabled=false;
+  }
+  return exportEdit();
+}
+function errMsg(e){const c=(e&&e.code)||(e&&e.name)||'unknown';
+  const M={not_granted:'لم يتم السماح للتطبيق باستخدام Claude. اضغط الزر مرة ثانية ووافق على الطلب.',sampling_disabled:'Claude غير متاح لحسابك أو مؤسستك حالياً.',capability_disabled:'الميزة غير متاحة في هذا العرض. افتح التطبيق من claude.ai.',rate_limited:(e&&e.reason==='usage_limit')?'وصلت حد الاستخدام في حسابك. جرّب لاحقاً.':'الطلبات كثيرة، جرّب بعد قليل.',session_expired:'سجّل دخولك مرة ثانية.',refused:'ما قدر Claude ينفذ هذا الطلب، غيّر الصياغة.',empty_completion:'ما رجع رد، جرّب صياغة أبسط.',invalid_json:'الرد وصل ناقص، جرّب مرة ثانية.',no_backend:'الذكاء الاصطناعي غير مفعّل في هذه النسخة (يحتاج ربط مفتاح). باقي المزايا مثل محرر الفيديو تعمل.',upstream_error:'مشكلة مؤقتة في الاتصال، جرّب مرة ثانية.'};
+  try{console.error(e)}catch(_){}
+  return (M[c]||'حصل خطأ، حاول مرة ثانية.')+' ['+c+(e&&e.message&&!M[c]?': '+String(e.message).slice(0,90):'')+']'}
+let FX='صعود';
+function music(ctx,dest,kind,sec){
+  const t0=ctx.currentTime+0.05,m=ctx.createGain();m.gain.setValueAtTime(0,t0);const V=window.MV||0.5;m.gain.linearRampToValueAtTime(V,t0+1.5);m.gain.setValueAtTime(V,t0+Math.max(2,sec-2));m.gain.linearRampToValueAtTime(0,t0+sec);m.connect(dest);
+  const A=[[220,261.63,329.63],[174.61,220,261.63],[261.63,329.63,392],[196,246.94,293.66]];
+  const cfg={'هادئة':{ch:A,bar:4,step:.5,pad:'sine',kick:0},'ملكية':{ch:[[146.83,174.61,220],[233.08,293.66,349.23],[196,233.08,293.66],[220,277.18,329.63]],bar:4,step:.5,pad:'sawtooth',kick:0},'حماسية':{ch:A,bar:2,step:.25,pad:'square',kick:1}}[kind]||{ch:A,bar:4,step:.5,pad:'sine',kick:0};
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=cfg.pad==='sine'?1200:800;lp.connect(m);
+  const note=(type,f,t,d,v,out)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+0.05)};
+  const bars=Math.ceil(sec/cfg.bar);
+  for(let b=0;b<bars;b++){const ch=cfg.ch[b%4],tb=t0+b*cfg.bar;
+    ch.forEach(f=>note(cfg.pad,f,tb,cfg.bar+0.3,0.1,lp));
+    for(let s=0;s<cfg.bar/cfg.step;s++)note('triangle',ch[s%3]*(s%6>2?4:2),tb+s*cfg.step,cfg.step*1.6,0.09,m);
+    if(cfg.kick)for(let k=0;k<cfg.bar/0.5;k++){const t=tb+k*0.5,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+0.15);g.gain.setValueAtTime(0.5,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.2);o.connect(g);g.connect(m);o.start(t);o.stop(t+0.25)}
+  }}
+function mk(label,fn){const b=document.createElement('button');b.className='btn alt';b.textContent=label;b.onclick=fn;return b}
+function renderHist(){
+  const box=$('hlist'),a=hLoad();box.replaceChildren();
+  if(!a.length){box.textContent='ما فيه أعمال محفوظة بعد. أي شي تنشئه يُحفظ هنا تلقائياً.';return}
+  a.forEach(it=>{
+    const d=document.createElement('div');d.className='hitem';
+    const hh=document.createElement('div');hh.className='hh';hh.textContent=it.kind+' • '+it.t;d.appendChild(hh);
+    if(it.svg){const im=new Image();im.alt='';im.src=svgUri(it.svg);d.appendChild(im)}
+    const p=document.createElement('div');p.className='hp';p.textContent=it.text;d.appendChild(p);
+    const r=document.createElement('div');r.className='row';
+    r.appendChild(mk('نسخ',()=>copyStr(it.text)));
+    r.appendChild(mk(it.svg?'حفظ/مشاركة':'مشاركة',()=>shareIt(it.text,it.svg)));
+    r.appendChild(mk('حذف',()=>{try{localStorage.setItem(HK,JSON.stringify(hLoad().filter(x=>x.id!==it.id)))}catch(e){}renderHist()}));
+    d.appendChild(r);box.appendChild(d)})}
+function clearHist(){if(confirm('مسح كل الأعمال المحفوظة؟')){try{localStorage.removeItem(HK)}catch(e){}renderHist()}}
+
+// أدوات الصور والإبداع المحلية
+function downloadBlob(blob,name){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+function applyTheme(){const c=$('themeColor').value,b=$('themeBg').value;document.documentElement.style.setProperty('--gold',c);document.documentElement.style.setProperty('--gold2',c);document.documentElement.style.setProperty('--line',c+'66');document.body.style.background='radial-gradient(ellipse at 50% -10%,'+c+'33 0,#171923 36%,'+b+' 76%)';try{localStorage.setItem('abo_theme',JSON.stringify({c,b}))}catch(e){}}
+function resetTheme(){$('themeColor').value='#e6c36b';$('themeBg').value='#090b12';applyTheme()}
+try{const t=JSON.parse(localStorage.getItem('abo_theme')||'null');if(t){$('themeColor').value=t.c;$('themeBg').value=t.b;applyTheme()}}catch(e){}
+let editImage=null,bgImage=null;
+function readImageFile(file,cb){if(!file||!file.type.startsWith('image/')){alert('اختر ملف صورة صحيحاً');return}const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);cb(im)};im.onerror=()=>alert('تعذر فتح الصورة');im.src=u}
+$('editPhoto').addEventListener('change',e=>readImageFile(e.target.files[0],im=>{editImage=im;$('imgW').value=im.naturalWidth;$('imgH').value=im.naturalHeight;$('imgInfo').textContent='الأبعاد الأصلية: '+im.naturalWidth+' × '+im.naturalHeight+' بكسل'}));
+function processImage(){if(!editImage){alert('اختر صورة أولاً');return}let w=Math.max(1,Math.min(4096,+$('imgW').value||editImage.naturalWidth)),h=Math.max(1,Math.min(4096,+$('imgH').value||editImage.naturalHeight));const c=$('imgCanvas');c.width=w;c.height=h;const x=c.getContext('2d');x.filter=`brightness(${$('imgBright').value}%) contrast(${$('imgContrast').value}%) saturate(${$('imgSat').value}%)`;let sx=0,sy=0,sw=editImage.naturalWidth,sh=editImage.naturalHeight,mode=$('imgCrop').value;if(mode!=='none'){const [a,b]=mode.split(':').map(Number),ratio=a/b,ir=sw/sh;if(ir>ratio){const nw=sh*ratio;sx=(sw-nw)/2;sw=nw}else{const nh=sw/ratio;sy=(sh-nh)/2;sh=nh}}x.drawImage(editImage,sx,sy,sw,sh,0,0,w,h);x.filter='none';const txt=$('imgOverlay').value.trim();if(txt){const fs=Math.max(22,Math.round(w*.055));x.font='bold '+fs+'px Tahoma,Arial';x.textAlign='center';x.direction='rtl';const band=Math.round(fs*1.9);x.fillStyle='rgba(0,0,0,.48)';x.fillRect(0,h-band,w,band);x.fillStyle='#fff';x.fillText(txt,w/2,h-band/2, w*.9)}c.hidden=false;const type=$('imgFormat').value,q=+$('imgQuality').value/100;c.toBlob(b=>{if(b){$('imgInfo').textContent='تم تجهيز '+w+' × '+h+' بكسل • حجم الملف النهائي: '+(b.size/1024).toFixed(1)+' KB';downloadBlob(b,'abo-donya-edited.'+(type==='image/png'?'png':'jpg'))}else alert('تعذر حفظ الصورة')},type,q)}
+$('bgPhoto').addEventListener('change',e=>readImageFile(e.target.files[0],im=>bgImage=im));
+function hexRgb(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function removeFlatBackground(){if(!bgImage){alert('اختر صورة أولاً');return}const c=$('bgCanvas'),w=Math.min(1800,bgImage.naturalWidth),h=Math.round(bgImage.naturalHeight*w/bgImage.naturalWidth);c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(bgImage,0,0,w,h);const im=x.getImageData(0,0,w,h),d=im.data,target=hexRgb($('bgColor').value),tol=+$('bgTolerance').value;for(let i=0;i<d.length;i+=4){const dist=Math.sqrt((d[i]-target[0])**2+(d[i+1]-target[1])**2+(d[i+2]-target[2])**2);if(dist<tol*1.75)d[i+3]=0;else if(dist<tol*2.4)d[i+3]=Math.round(d[i+3]*(dist-tol*1.75)/(tol*.65))}x.putImageData(im,0,0);c.hidden=false;c.toBlob(b=>b&&downloadBlob(b,'abo-donya-background-removed.png'),'image/png')}
+function loadMany(files){return Promise.all(Array.from(files).slice(0,6).map(f=>new Promise((res,rej)=>readImageFile(f,res))))}
+async function makeCollage(){const fs=$('collageFiles').files;if(!fs.length){alert('اختر صورتين أو أكثر');return}const imgs=await loadMany(fs),n=imgs.length,size=+$('collageSize').value,layout=$('collageLayout').value;let cols=layout==='horizontal'?n:layout==='vertical'?1:Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols),w=size,h=size;if(layout==='horizontal')h=Math.round(size/Math.max(1,cols));if(layout==='vertical')w=Math.round(size/Math.max(1,rows));const c=$('collageCanvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#10131d';x.fillRect(0,0,w,h);imgs.forEach((im,i)=>{const col=i%cols,row=Math.floor(i/cols),cw=w/cols,ch=h/rows,scale=Math.max(cw/im.naturalWidth,ch/im.naturalHeight),dw=im.naturalWidth*scale,dh=im.naturalHeight*scale;x.save();x.beginPath();x.rect(col*cw,row*ch,cw,ch);x.clip();x.drawImage(im,col*cw+(cw-dw)/2,row*ch+(ch-dh)/2,dw,dh);x.restore()});c.hidden=false;c.toBlob(b=>b&&downloadBlob(b,'abo-donya-collage.jpg'),'image/jpeg',.92)}
+function makeQuickLogo(){const t=$('logoText').value.trim()||'ABO DONYA',sub=$('logoSub').value.trim(),fg=$('logoColor').value,bg=$('logoBack').value;const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000"><defs><linearGradient id="g"><stop stop-color="${fg}"/><stop offset="1" stop-color="#fff0b5"/></linearGradient></defs><rect width="1000" height="1000" rx="150" fill="${bg}"/><circle cx="500" cy="420" r="300" fill="none" stroke="url(#g)" stroke-width="12"/><circle cx="500" cy="420" r="275" fill="none" stroke="${fg}" stroke-opacity=".4" stroke-width="3"/><text x="500" y="330" text-anchor="middle" font-size="110" fill="url(#g)">♛</text><text x="500" y="510" text-anchor="middle" font-family="Tahoma,Arial" font-size="${Math.min(100,Math.max(42,780/(t.length||1)))}" font-weight="bold" fill="url(#g)">${esc(t)}</text><text x="500" y="600" text-anchor="middle" font-family="Tahoma,Arial" font-size="42" fill="#f7e5ad">${esc(sub)}</text><path d="M250 690H750" stroke="${fg}" stroke-width="5"/></svg>`;$('logoPreview').innerHTML='';const im=new Image();im.src=svgUri(svg);im.style.width='100%';$('logoPreview').appendChild(im);$('logoPreview').hidden=false;downloadBlob(new Blob([svg],{type:'image/svg+xml'}),'abo-donya-logo.svg')}
+function wrapCanvasText(x,text,max){let words=String(text).split(/\s+/),lines=[],line='';words.forEach(w=>{let t=line?line+' '+w:w;if(x.measureText(t).width>max&&line){lines.push(line);line=w}else line=t});if(line)lines.push(line);return lines}
+function makeSocialPost(){const title=$('socialTitle').value.trim(),sub=$('socialSub').value.trim();if(!title){alert('اكتب عنوان المنشور');return}const [w,h]=$('socialSize').value.split(',').map(Number),c=$('socialCanvas');c.width=w;c.height=h;const x=c.getContext('2d'),col=$('socialColor').value,g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#10131d');g.addColorStop(1,col+'55');x.fillStyle=g;x.fillRect(0,0,w,h);x.strokeStyle=col;x.lineWidth=14;x.strokeRect(35,35,w-70,h-70);x.strokeStyle=col+'88';x.lineWidth=3;x.strokeRect(58,58,w-116,h-116);x.textAlign='center';x.direction='rtl';x.fillStyle=col;x.font='bold '+Math.round(w*.12)+'px Tahoma';x.fillText('♛',w/2,h*.28);x.fillStyle='#fff';x.font='bold '+Math.round(w*.075)+'px Tahoma';let ls=wrapCanvasText(x,title,w*.78),yy=h*.46;ls.forEach(l=>{x.fillText(l,w/2,yy);yy+=w*.1});x.fillStyle='#e7dfd0';x.font=Math.round(w*.038)+'px Tahoma';wrapCanvasText(x,sub,w*.76).slice(0,5).forEach(l=>{x.fillText(l,w/2,yy+40);yy+=w*.055});x.fillStyle=col;x.font='bold '+Math.round(w*.03)+'px Tahoma';x.fillText('ABO DONYA AI',w/2,h*.91);c.hidden=false;c.toBlob(b=>b&&downloadBlob(b,'abo-donya-social.png'),'image/png')}
+function decorateName(){const n=$('decorName').value.trim();if(!n){$('decorResult').textContent='اكتب الاسم أولاً';return}const st=$('decorStyle').value,pre=st==='royal'?'♛『 ':st==='stars'?'✦彡 ':st==='brackets'?'❖【 ': '༺ ',post=st==='royal'?' 』♛':st==='stars'?' 彡✦':st==='brackets'?' 】❖':' ༻';$('decorResult').textContent=pre+n+post;hSave({kind:'زخرفة اسم',text:$('decorResult').textContent})}
+function makeCV(){const v=id=>$(id).value.trim(),name=v('cvName');if(!name){alert('اكتب الاسم الكامل');return}const w=window.open('','_blank');if(!w){alert('اسمح بفتح النوافذ المنبثقة للطباعة');return}const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));w.document.write(`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>السيرة الذاتية</title><style>body{font-family:Tahoma,Arial;margin:40px;color:#222}h1{color:#8c692c;border-bottom:3px solid #c5a04c;padding-bottom:12px}h2{color:#8c692c;font-size:18px;margin-bottom:5px}.sec{border-bottom:1px solid #ddd;padding:10px 0;white-space:pre-wrap}@media print{body{margin:18mm}}</style><h1>${esc(name)}</h1><h2>${esc(v('cvJob'))}</h2><p>${esc(v('cvContact'))}</p><div class="sec"><h2>نبذة شخصية</h2>${esc(v('cvAbout'))}</div><div class="sec"><h2>المهارات</h2>${esc(v('cvSkills'))}</div><div class="sec"><h2>الخبرات والتعليم</h2>${esc(v('cvExp'))}</div><script>window.onload=()=>setTimeout(()=>window.print(),400)<\/script></html>`);w.document.close()}
+async function imagesToPDF(){const fs=$('pdfImages').files;if(!fs.length){alert('اختر صورة واحدة أو أكثر');return}const imgs=await loadMany(fs),w=window.open('','_blank');if(!w){alert('اسمح بفتح نافذة الطباعة');return}w.document.write('<!doctype html><html lang="ar"><meta charset="utf-8"><title>صور إلى PDF</title><style>@page{size:A4;margin:8mm}body{margin:0}img{width:100%;height:275mm;object-fit:contain;display:block;page-break-after:always}img:last-child{page-break-after:auto}</style>');imgs.forEach(im=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);w.document.write('<img src="'+c.toDataURL('image/jpeg',.92)+'">')});w.document.write('<script>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></html>');w.document.close()}
+async function pdfToImages(){const f=$('pdfFile').files[0];if(!f){alert('اختر ملف PDF أولاً');return}$('pdfStatus').textContent='جاري تحميل قارئ PDF…';try{if(!window.pdfjsLib){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,box=$('pdfPages');box.replaceChildren();for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i),vp=page.getViewport({scale:1.5}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;const b=E('div','hitem');b.appendChild(E('div','hh','صفحة '+i));c.style.width='100%';b.appendChild(c);b.appendChild(mk('حفظ الصفحة PNG',()=>c.toBlob(blob=>blob&&downloadBlob(blob,'pdf-page-'+i+'.png'))));box.appendChild(b)}$('pdfStatus').textContent='تم تحويل '+pdf.numPages+' صفحة. اضغط حفظ الصفحة لكل صورة.'}catch(e){$('pdfStatus').textContent='تعذر قراءة PDF. تأكد من اتصال الإنترنت وحاول مرة أخرى.'}}
+
+let deferredInstallPrompt=null;
+const installAppBtn=document.getElementById('installAppBtn');
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;if(installAppBtn)installAppBtn.hidden=false});
+if(installAppBtn)installAppBtn.addEventListener('click',async()=>{if(!deferredInstallPrompt){alert('إذا لم يظهر التثبيت: افتح قائمة كروم ⋮ ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».');return}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installAppBtn.hidden=true});
+window.addEventListener('appinstalled',()=>{if(installAppBtn)installAppBtn.hidden=true});
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
