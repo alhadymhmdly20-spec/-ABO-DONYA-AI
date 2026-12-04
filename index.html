@@ -58,24 +58,31 @@ footer{text-align:center;color:#818796;font-size:12px;padding:18px}
     <button class="card" onclick="openSec('design')"><span class="icon">🎨</span><span><h3>مصمم الصور</h3><p>تصميم الشعارات والبنرات والبوسترات (بصيغة SVG).</p></span></button>
     <button class="card" onclick="openSec('video')"><span class="icon">🎬</span><span><h3>استوديو الفيديو</h3><p>أفكار الفيديو والمشاهد والسيناريوهات.</p></span></button>
     <button class="card" onclick="openSec('tools')"><span class="icon">🧰</span><span><h3>الأدوات الإضافية</h3><p>تعديل الصور، إزالة خلفية بسيطة، دمج، شعارات، سيرة ذاتية، تحويل ملفات والمزيد.</p></span></button>
-    <button class="card" onclick="openSec('order')"><span class="icon">📨</span><span><h3>خدمة الطلب</h3><p>أرسل طلبك للتصميم أو الكتابة أو الفيديو وتابع تفاصيله.</p></span></button>
+    <button class="card" onclick="openSec('order')"><span class="icon">📝</span><span><h3>خدمة الطلب</h3><p>أرسل تفاصيل التصميم أو الخدمة المطلوبة مباشرة عبر واتساب.</p></span></button>
+    <button class="card" onclick="openSec('contact')"><span class="icon">💬</span><span><h3>تواصل معي</h3><p>تواصل مباشر مع صاحب التطبيق عبر واتساب.</p></span></button>
+    <button class="card" onclick="openSec('assistants')"><span class="icon">🤖</span><span><h3>مساعدات الذكاء الاصطناعي</h3><p>افتح ChatGPT أو Claude وانسخ طلبك لاستخدامه مجاناً حسب حدود حسابك.</p></span></button>
   <button class="card" onclick="openSec('hist')" style="margin-top:14px;min-height:72px"><span class="icon">📚</span><span><h3>أعمالي</h3><p>كل ما أنشأته محفوظ هنا.</p></span></button>
   </div>
 
 
   <section class="section" id="order">
-    <button class="back" onclick="backHome()">← رجوع</button><h2>📨 خدمة الطلب</h2>
-    <p class="note">املأ البيانات وسنجهّز لك رسالة طلب جاهزة للنسخ والإرسال. النموذج لا يرسل الطلب تلقائياً إلى خادم.</p>
-    <form id="orderForm" onsubmit="prepareOrder(event)">
-      <label>اسمك</label><input id="orderName" required placeholder="اكتب اسمك">
-      <label>وسيلة التواصل (اختياري)</label><input id="orderContact" placeholder="رقم واتساب أو وسيلة التواصل">
-      <label>الخدمة المطلوبة</label><select id="orderService" required><option value="">اختر الخدمة</option><option>تصميم صورة أو شعار</option><option>تعديل صورة أو دمج صور</option><option>تصميم بنر أو منشور</option><option>صناعة أو مونتاج فيديو</option><option>كتابة إعلان أو منشور</option><option>سيرة ذاتية</option><option>خدمة أخرى</option></select>
-      <label>تفاصيل الطلب</label><textarea id="orderDetails" required placeholder="اشرح ما الذي تريده، واكتب الأسماء والألوان والمقاسات إن وجدت"></textarea>
-      <label>موعد التسليم المطلوب (اختياري)</label><input id="orderDeadline" placeholder="مثلاً: خلال يومين">
-      <button class="btn" type="submit">تجهيز الطلب</button>
-    </form>
-    <div class="result" id="orderResult" hidden></div>
-    <button class="btn alt" id="orderCopy" type="button" onclick="copyText('orderResult')" hidden>نسخ الطلب</button>
+    <button class="back" onclick="backHome()">← رجوع</button><h2>📝 خدمة الطلب</h2>
+    <p class="note">املأ بيانات طلبك، وسيتم فتح واتساب برسالة جاهزة وإرسالها لك لتراجعها ثم تضغط إرسال.</p>
+    <label>اسمك</label><input id="orderName" placeholder="اكتب اسمك">
+    <label>نوع الخدمة</label><select id="orderType"><option>تصميم صورة أو شعار</option><option>تعديل أو دمج صور</option><option>بنر أو منشور إعلاني</option><option>تصميم فيديو</option><option>كتابة إعلان أو منشور</option><option>سيرة ذاتية</option><option>خدمة أخرى</option></select>
+    <label>تفاصيل الطلب</label><textarea id="orderDetails" placeholder="اشرح المطلوب والألوان والمقاس وأي تفاصيل مهمة"></textarea>
+    <label>موعد التسليم المطلوب (اختياري)</label><input id="orderDeadline" placeholder="مثلاً: خلال يومين">
+    <button class="btn" onclick="sendOrderWhatsApp()">📲 إرسال الطلب عبر واتساب</button>
+    <button class="btn alt" onclick="openWhatsApp()">تواصل معي مباشرة</button>
+    <p class="note">لن يُرسل شيء دون موافقتك؛ سيفتح واتساب أولاً وتضغط أنت على زر الإرسال.</p>
+  </section>
+  <section class="section" id="contact">
+    <button class="back" onclick="backHome()">← رجوع</button><h2>💬 تواصل معي</h2>
+    <p>يسعدني استقبال استفساراتك وطلباتك عبر واتساب.</p>
+    <div class="result" style="text-align:center">رقم التواصل: <b dir="ltr">+967 774 663 657</b></div>
+    <button class="btn" onclick="openWhatsApp()">🟢 افتح محادثة واتساب</button>
+    <button class="btn alt" onclick="openSec('order')">📝 أرسل طلب خدمة</button>
+    <p class="note">إذا لم يكن واتساب مثبتاً، يمكنك المتابعة عبر واتساب ويب من المتصفح.</p>
   </section>
 
   <section class="section" id="write">
@@ -124,6 +131,11 @@ footer{text-align:center;color:#818796;font-size:12px;padding:18px}
     <div class="row2"><div><label>دقة الفيديو</label><select id="mquality"><option value="720">HD 720p</option><option value="1080" selected>Full HD 1080p</option><option value="1440">2K 1440p</option><option value="2160">4K 2160p (قد يكون بطيئاً)</option></select></div><div><label>جودة/حجم الملف</label><select id="mbitrate"><option value="2500000">اقتصادي - حجم أصغر</option><option value="5000000" selected>عالي - متوازن</option><option value="9000000">ممتاز - حجم أكبر</option></select></div></div>
     <p class="note">كلما زادت الدقة والجودة زاد حجم الفيديو ووقت التصدير. الدقة الفعلية تعتمد على دعم المتصفح والجهاز.</p>
     <div class="row2"><div><label>الموسيقى</label><select id="mmusic"><option>بدون</option><option selected>هادئة</option><option>ملكية</option><option>حماسية</option></select></div><div><label>حركة النص</label><select id="mfx"><option>صعود</option><option>تكبير</option><option>كتابة</option><option>انزلاق</option></select></div></div>
+    <div style="margin:8px 0"><label>🎵 أو اختر موسيقى من جوالك (اختياري)</label>
+      <input type="file" id="musicFile" accept="audio/*" onchange="pickMusic(this)">
+      <div class="note" id="musicName"></div>
+      <button class="btn alt" type="button" onclick="clearMusic()">إلغاء موسيقاك</button>
+      <p class="note">الملف الذي تختاره يُستخدم بدل الموسيقى الجاهزة، ويبقى على جهازك فقط.</p></div>
     <button class="btn" id="mbtn" onclick="makeMovie()">أنشئ الفيديو</button>
     <div class="note" id="mstatus"></div>
     <div class="art" id="mbox" hidden><canvas id="mcv" style="display:block;width:100%;height:auto"></canvas><video id="mvid" controls playsinline hidden style="display:block;width:100%;height:auto"></video></div>
@@ -143,8 +155,21 @@ footer{text-align:center;color:#818796;font-size:12px;padding:18px}
   <div class="hitem"><div class="hh">📑 تحويل الصور وملفات PDF</div><label>صور إلى PDF</label><input id="pdfImages" type="file" accept="image/*" multiple><button class="btn" onclick="imagesToPDF()">فتح الصور للطباعة كـ PDF</button><label>PDF إلى صور PNG</label><input id="pdfFile" type="file" accept="application/pdf"><button class="btn alt" onclick="pdfToImages()">تحويل صفحات PDF إلى صور</button><div class="note" id="pdfStatus">تحويل PDF إلى صور يحتاج تحميل مكتبة قراءة PDF من الإنترنت أول مرة، ثم يعرض الصفحات لتتمكن من حفظها كصور.</div><div id="pdfPages"></div></div>
 </section>
 <section class="section" id="hist"><button class="back" onclick="backHome()">← رجوع</button><h2>📚 أعمالي</h2><div id="hlist"></div><button class="btn alt" onclick="clearHist()">مسح الكل</button><p class="note">الأعمال محفوظة على جهازك فقط في هذا المتصفح (آخر 30 عمل).</p></section>
+<section class="section" id="assistants">
+  <button class="back" onclick="backHome()">← رجوع</button>
+  <h2>🤖 مساعدات الذكاء الاصطناعي</h2>
+  <p class="note">اختر الخدمة لفتح موقعها الرسمي. اكتب طلبك هنا، انسخه، ثم الصقه في المحادثة التي فتحتها. هذه الطريقة لا تدمج محرك الذكاء الاصطناعي داخل التطبيق ولا تحتاج مفتاح API. قد تخضع لاستخدام وحدود الحساب المجاني لكل خدمة.</p>
+  <label for="assistantPrompt">اكتب طلبك أو التعليمات</label>
+  <textarea id="assistantPrompt" placeholder="مثال: اكتب لي إعلاناً احترافياً لخدمة تصميم الصور..."></textarea>
+  <button class="btn" type="button" onclick="copyAssistantPrompt()">نسخ الطلب</button>
+  <div class="row">
+    <button class="btn alt" type="button" onclick="openAssistant('chatgpt')">فتح ChatGPT</button>
+    <button class="btn alt" type="button" onclick="openAssistant('claude')">فتح Claude</button>
+  </div>
+  <p class="note" id="assistantStatus" aria-live="polite">بعد النسخ، افتح الخدمة والصق الطلب في مربع المحادثة.</p>
+</section>
 </main>
-<footer>ABO DONYA AI</footer>
+<footer>ABO DONYA AI · <a href="https://wa.me/967774663657" target="_blank" rel="noopener" style="color:#e6c36b">تواصل عبر واتساب</a></footer>
 <script>
 const $=id=>document.getElementById(id);
 let sample=null,downloads=null,lastSvg='',lastBrief='';
@@ -190,13 +215,20 @@ async function shareIt(text,svg){
 function shareText(id){shareIt($(id).textContent)}
 function shareDesign(){shareIt(lastBrief,lastSvg)}
 
-function prepareOrder(e){
-  e.preventDefault();
-  const val=id=>$(id).value.trim();
-  const msg=`طلب جديد من ABO DONYA AI\nالاسم: ${val('orderName')}\nالتواصل: ${val('orderContact')||'غير مذكور'}\nالخدمة: ${val('orderService')}\nالتفاصيل: ${val('orderDetails')}\nموعد التسليم: ${val('orderDeadline')||'غير محدد'}`;
-  $('orderResult').textContent=msg;$('orderResult').hidden=false;$('orderCopy').hidden=false;
+const OWNER_WHATSAPP='967774663657';
+function openWhatsApp(message='السلام عليكم، أريد الاستفسار عن خدمات ABO DONYA AI.'){
+  const url='https://wa.me/'+OWNER_WHATSAPP+'?text='+encodeURIComponent(message);
+  window.open(url,'_blank','noopener');
 }
-
+function sendOrderWhatsApp(){
+  const name=$('orderName').value.trim();
+  const type=$('orderType').value;
+  const details=$('orderDetails').value.trim();
+  const deadline=$('orderDeadline').value.trim();
+  if(!name||!details){alert('اكتب اسمك وتفاصيل الطلب أولاً.');return}
+  const message='طلب جديد من تطبيق ABO DONYA AI\n'+'الاسم: '+name+'\n'+'الخدمة: '+type+'\n'+'التفاصيل: '+details+'\n'+'موعد التسليم: '+(deadline||'غير محدد');
+  openWhatsApp(message);
+}
 function openSec(id){$('home').style.display='none';document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');if(id==='hist')renderHist();scrollTo(0,0)}
 function backHome(){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));$('home').style.display='grid';scrollTo(0,0)}
 async function ask(btn,out,prompt,fallback,onDone,kind){
@@ -278,7 +310,7 @@ async function makeTextMovie(){
   if(!v){st.textContent='اكتب فكرة الفيديو أولاً.';return}
   btn.disabled=true;$('msave').hidden=true;$('mshare').hidden=true;st.classList.remove('err');st.textContent='جاري تجهيز المشاهد…';
   let ctx=null,dest=null;const mu=$('mmusic').value;FX=$('mfx').value;
-  if(mu!=='بدون'){try{ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();dest=ctx.createMediaStreamDestination()}catch(e){ctx=null}}
+  if(mu!=='بدون'||CUSTOM_MUSIC){try{ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();dest=ctx.createMediaStreamDestination()}catch(e){ctx=null}}
   try{
     const base=(script.length>60&&script.indexOf('السيناريو سيظهر')<0)?'\nالسيناريو الحالي للاستفادة منه:\n'+script.slice(0,1500):'';
     let sc=await sample.json(`حوّل فكرة الفيديو إلى 4-6 مشاهد نصية متحركة بالعربية.\nنوع الفيديو: ${$('vtype').value}\nالفكرة: ${v}${base}\nأعد JSON فقط: مصفوفة عناصر بالشكل {"title":"عنوان قصير حتى 8 كلمات","sub":"سطر داعم حتى 14 كلمة أو فارغ","mood":"gold|red|blue|green|purple","secs":3 أو 4}. المشهد الأول افتتاحية والأخير عبارة ختامية.`,{cache:false});
@@ -293,7 +325,7 @@ async function makeTextMovie(){
     const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
     const done=new Promise(r=>{rec.onstop=r});
     const total=sc.reduce((s,c)=>s+c.secs,0)*1000;
-    rec.start();if(ctx)music(ctx,dest,mu,total/1000);const t0=performance.now();
+    rec.start();if(ctx)music(ctx,dest,CUSTOM_MUSIC?'هادئة':mu,total/1000);const t0=performance.now();
     await new Promise(res=>{(function f(now){const el=now-t0;if(el>=total){res();return}let acc=0,i=0;for(;i<sc.length;i++){if(el<acc+sc[i].secs*1000)break;acc+=sc[i].secs*1000}i=Math.min(i,sc.length-1);drawScene(x,W,H,sc[i],(el-acc)/(sc[i].secs*1000),el,i,sc.length);st.textContent='جاري التصدير… '+Math.round(el/total*100)+'% (لا تغادر الصفحة)';requestAnimationFrame(f)})(t0)});
     rec.stop();await done;if(ctx){try{ctx.close()}catch(_){}ctx=null}
     lastExt=(mt.indexOf('mp4')>=0)?'mp4':'webm';
@@ -367,7 +399,7 @@ async function exportEdit(){
   const mu=$('mmusic').value,keep=$('ekeep').checked,logo=$('elogo').checked,hasVid=EI.some(i=>i.type==='vid');
   let ctx=null,dest=null;const vids=[];
   try{
-    if(mu!=='بدون'||(keep&&hasVid)){ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();dest=ctx.createMediaStreamDestination()}
+    if(mu!=='بدون'||CUSTOM_MUSIC||(keep&&hasVid)){ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();dest=ctx.createMediaStreamDestination()}
     window.MV=(keep&&hasVid)?0.2:0.5;
     for(const it of EI){if(it.type!=='vid'){vids.push(null);continue}
       const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.src=it.el.currentSrc||it.el.src;
@@ -381,7 +413,7 @@ async function exportEdit(){
     const rec=new MediaRecorder(stream,mt?{mimeType:mt,videoBitsPerSecond:getVideoBitrate()}:{});
     const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
     const done=new Promise(r=>{rec.onstop=r});
-    rec.start();if(ctx&&mu!=='بدون')music(ctx,dest,mu,total);
+    rec.start();if(ctx&&(mu!=='بدون'||CUSTOM_MUSIC))music(ctx,dest,mu,total);
     let acc=0;
     for(let i=0;i<EI.length;i++){
       const it=EI[i],d=durs[i],v=vids[i];
@@ -418,8 +450,35 @@ function errMsg(e){const c=(e&&e.code)||(e&&e.name)||'unknown';
   const M={not_granted:'لم يتم السماح للتطبيق باستخدام Claude. اضغط الزر مرة ثانية ووافق على الطلب.',sampling_disabled:'Claude غير متاح لحسابك أو مؤسستك حالياً.',capability_disabled:'الميزة غير متاحة في هذا العرض. افتح التطبيق من claude.ai.',rate_limited:(e&&e.reason==='usage_limit')?'وصلت حد الاستخدام في حسابك. جرّب لاحقاً.':'الطلبات كثيرة، جرّب بعد قليل.',session_expired:'سجّل دخولك مرة ثانية.',refused:'ما قدر Claude ينفذ هذا الطلب، غيّر الصياغة.',empty_completion:'ما رجع رد، جرّب صياغة أبسط.',invalid_json:'الرد وصل ناقص، جرّب مرة ثانية.',no_backend:'الذكاء الاصطناعي غير مفعّل في هذه النسخة (يحتاج ربط مفتاح). باقي المزايا مثل محرر الفيديو تعمل.',upstream_error:'مشكلة مؤقتة في الاتصال، جرّب مرة ثانية.'};
   try{console.error(e)}catch(_){}
   return (M[c]||'حصل خطأ، حاول مرة ثانية.')+' ['+c+(e&&e.message&&!M[c]?': '+String(e.message).slice(0,90):'')+']'}
+function openAssistant(which){
+  const urls={chatgpt:'https://chatgpt.com/',claude:'https://claude.ai/'};
+  const url=urls[which];if(!url)return;
+  const win=window.open(url,'_blank','noopener,noreferrer');
+  if(!win)location.href=url;
+}
+async function copyAssistantPrompt(){
+  const value=$('assistantPrompt').value.trim();const status=$('assistantStatus');
+  if(!value){status.textContent='اكتب طلبك أولاً ثم اضغط نسخ الطلب.';return}
+  try{await navigator.clipboard.writeText(value);status.textContent='تم نسخ الطلب ✓ افتح ChatGPT أو Claude والصقه هناك.'}
+  catch(e){$('assistantPrompt').focus();$('assistantPrompt').select();status.textContent='تعذر النسخ التلقائي. تم تحديد النص؛ انسخه من قائمة الهاتف.'}
+}
+
+let CUSTOM_MUSIC=null;
+function pickMusic(inp){const f=inp.files&&inp.files[0];const st=document.getElementById('musicName');
+  if(!f){CUSTOM_MUSIC=null;if(st)st.textContent='';return}
+  CUSTOM_MUSIC=f;if(st)st.textContent='تم اختيار: '+f.name}
+function clearMusic(){CUSTOM_MUSIC=null;const i=document.getElementById('musicFile');if(i)i.value='';const st=document.getElementById('musicName');if(st)st.textContent=''}
+async function playCustomMusic(ctx,dest,sec){
+  const buf=await ctx.decodeAudioData(await CUSTOM_MUSIC.arrayBuffer());
+  const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+  const g=ctx.createGain(),t0=ctx.currentTime+0.05,V=window.MV||0.5;
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(V,t0+1.5);
+  g.gain.setValueAtTime(V,t0+Math.max(2,sec-2));g.gain.linearRampToValueAtTime(0,t0+sec);
+  src.connect(g);g.connect(dest);src.start(t0);src.stop(t0+sec+0.1);
+}
 let FX='صعود';
 function music(ctx,dest,kind,sec){
+  if(CUSTOM_MUSIC){playCustomMusic(ctx,dest,sec).catch(()=>{CUSTOM_MUSIC=null;music(ctx,dest,kind,sec)});return}
   const t0=ctx.currentTime+0.05,m=ctx.createGain();m.gain.setValueAtTime(0,t0);const V=window.MV||0.5;m.gain.linearRampToValueAtTime(V,t0+1.5);m.gain.setValueAtTime(V,t0+Math.max(2,sec-2));m.gain.linearRampToValueAtTime(0,t0+sec);m.connect(dest);
   const A=[[220,261.63,329.63],[174.61,220,261.63],[261.63,329.63,392],[196,246.94,293.66]];
   const cfg={'هادئة':{ch:A,bar:4,step:.5,pad:'sine',kick:0},'ملكية':{ch:[[146.83,174.61,220],[233.08,293.66,349.23],[196,233.08,293.66],[220,277.18,329.63]],bar:4,step:.5,pad:'sawtooth',kick:0},'حماسية':{ch:A,bar:2,step:.25,pad:'square',kick:1}}[kind]||{ch:A,bar:4,step:.5,pad:'sine',kick:0};
